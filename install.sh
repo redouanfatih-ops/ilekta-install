@@ -63,6 +63,7 @@ if [ ! -f .env ]; then
   if [ -n "$DOMAIN" ]; then URL="https://$DOMAIN"; else URL="http://$IP"; DOMAIN=":80"; fi
   sed -i "s|^APP_URL=.*|APP_URL=$URL|; s|^ADMIN_EMAILS=.*|ADMIN_EMAILS=$ADMIN|; s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(rnd)|; s|^FAL_WEBHOOK_SECRET=.*|FAL_WEBHOOK_SECRET=$(rnd)|; s|^DATABASE_URL=.*|DATABASE_URL=unused-in-docker|" .env
   echo "DOMAIN=$DOMAIN" >> .env
+  if [ "$DOMAIN" != ":80" ]; then echo "WWW_DOMAIN=www.$DOMAIN" >> .env; fi
   chmod 600 .env
 fi
 mkdir -p backups
